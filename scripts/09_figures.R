@@ -11,7 +11,7 @@ suppressWarnings(library(gridGraphics))
 suppressWarnings(library(scales))
 
 #Create folders for images
-dir.create('scripts/images/publication_figures')
+dir.create('scripts/images/publication_figures', recursive = TRUE)
 
 #Set figure save path for all figures
 figure_path = 'scripts/images/publication_figures/'
@@ -218,14 +218,14 @@ WT_stim_response_proportions = WT_stim_response_proportions %>% arrange(desc(gro
 pie_chart = ggplot(WT_stim_response_proportions, aes(x = '', y = prop, fill = group)) + 
   geom_bar(stat = 'identity', width = 1, color = 'black') + 
   coord_polar('y', start = 0) + theme_void() + 
-  geom_text(aes(y = ypos, label = format(value, nsmall = 1, big.mark = ',')), color = 'white', size = 10) + 
+  geom_text(aes(y = ypos, label = format(value, nsmall = 1, big.mark = ',')), color = 'white', size = 8) + 
   scale_fill_manual(values = c('red', 'deepskyblue')) +
   ggtitle('') +
   labs(fill = '') +
   theme(legend.position = 'none')
 
 volcano_plot_inset = volcano_plot + 
-  inset_element(pie_chart, left = 0.1, right = 0.4, top = 1.1, bottom = 0.5, 
+  inset_element(pie_chart, left = 0.03, right = 0.3, top = 0.6, bottom = 0.225, 
                 align_to = 'full')
 
 left_aligned = cowplot::align_plots(il8_plot, umap_plot_split,
